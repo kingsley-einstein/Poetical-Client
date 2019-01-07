@@ -1,0 +1,83 @@
+  <div *ngIf="isUserDataLoaded && _allusersdata.content.length > 0">
+    <div class="flex-view">
+      <div *ngFor="let user of _allusersdata.content" class="flexed-item">
+        <div *ngIf="_mainUserId != user.id" class="card">
+          <div class="details-container">
+            <div class="details-item">
+             <div class="image-div">
+                <img src="data:{{ user.profilePic !== null ? user.profilePic.mimeType : '' }};base64,{{ user.profilePic !== null ? user.profilePic.data : '' }}" alt="No image"/>
+             </div>
+            </div>
+            <div class="details-item">
+              <h5>
+                  #{{ user.id }}
+              </h5>
+            </div>
+            <div class="details-item">
+              <h6>{{ user.username }}</h6>
+            </div>
+            <div class="details-item">
+              <a [routerLink]="['../send_message', user.username]" [ngStyle]="{'color': 'black'}">
+                <i class="fa fa-envelope"></i>
+              </a>
+              <a [routerLink]="['../profile_view', user.username, user.id]" [ngStyle]="{'color': 'black', 'margin-left': '8px'}">
+                <i class="fa fa-user"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex-view">
+      <div class="flexed-item"></div>
+      <div class="flexed-item">
+        <ngb-pagination [collectionSize]="_allusersdata.totalElements" [maxSize]="7" [rotate]="true" [boundaryLinks]="true" [directionLinks]="false" [ellipses]="false" [pageSize]="_allusersdata.size" [(page)]="_userspage" (pageChange)="listAllUsers()" size="sm"></ngb-pagination>
+      </div>
+      <div class="flexed-item"></div>
+    </div>
+  </div>
+  <div [ngStyle]="{'margin-top': '30px'}">
+      <div *ngIf="isPoemDataLoaded && _allpoemsdata.content.length > 0">
+          <div class="flex-view">
+            <div *ngFor="let poem of _allpoemsdata.content" class="flexed-item">
+              <div class="card">
+                <div class="details-container">
+                  <div class="details-item">
+                   <div class="image-div">
+                      <img src="assets/thumbnail.jpg" alt="No image"/>
+                   </div>
+                  </div>
+                  <div class="details-item">
+                    <h5>
+                      #{{ poem.id }}
+                    </h5>
+                  </div>
+                  <div class="details-item">
+                    <h5>
+                      {{ poem.title }}
+                    </h5>
+                  </div>
+                  <div class="details-item">
+                    <h5>
+                      {{ poem.author }}
+                    </h5>
+                  </div>
+                  <div class="details-item">
+                    <a [routerLink]="['../poem', poem.id]" [ngStyle]="{'color': 'black'}">
+                      <i class="fa fa-file"></i>
+                    </a>
+                    <i class="fa fa-thumbs-up" (click)="likePoem(poem.id)" [ngStyle]="{'margin-left': '8px'}"></i> {{ poem.likes }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-view">
+            <div class="flexed-item"></div>
+            <div class="flexed-item">
+              <ngb-pagination [collectionSize]="_allpoemsdata.totalElements" [maxSize]="7" [rotate]="true" [boundaryLinks]="true" [directionLinks]="false" [ellipses]="false" [pageSize]="_allpoemsdata.size" [(page)]="_poemspage" (pageChange)="listAllPoems()" size="sm"></ngb-pagination>
+            </div>
+            <div class="flexed-item"></div>
+          </div>
+        </div>
+  </div>

@@ -1,0 +1,257 @@
+@media screen and (min-width: 768px) {
+    #navbar {
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    #navbar .nav-item {
+        width: 100%;
+    }
+
+    .nav-item ul {
+        list-style-type: none;
+    }
+
+    .nav-item li a {
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        font-family: 'Roboto Condensed', sans-serif;
+        color: rgba(255, 255, 255, 1);
+        padding: 12px 14px;
+        float: left;
+        font-size: 15px;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    .nav-item li a:hover {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    span.heading {
+        font-family: 'Raleway', 'Oswald', sans-serif;
+        font-size: 20px;
+        padding: 24px 22px;
+        font-weight: bolder;
+        color: rgba(200, 200, 200, 1.0);
+    }
+
+    .headed {
+        margin-top: 20px;
+    }
+
+    #fab-sidebar {
+        width: 40px;
+        padding: 10px 10px 10px 10px;
+        cursor: pointer;
+    }
+
+    #fab-sidebar #hamburger-top-sidebar {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab-sidebar #hamburger-middle-sidebar {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab-sidebar #hamburger-bottom-sidebar {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab-sidebar.active:hover {
+        background-color: transparent;
+    }
+
+    #fab-sidebar.active #hamburger-top-sidebar {
+        transform: rotate(45deg) translate(0, 14px);
+        background-color: black;
+    }
+
+    #fab-sidebar.active #hamburger-middle-sidebar {
+        opacity: 0;
+    }
+
+    #fab-sidebar.active #hamburger-bottom-sidebar {
+        transform: rotate(-45deg) translate(0, -14px);
+        background-color: black;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    #navbar {
+        position: fixed;
+        margin-top: -234px;
+        left: 10px;
+        opacity: 0;
+        width: 60%;
+        background-color: rgba(0, 120, 200, 0.7);
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #navbar.active {
+        opacity: 1;
+        margin-top: 4rem;
+    }
+
+    #navbar ul {
+        list-style-type: none;
+    }
+
+    #navbar li a {
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        font-family: 'Roboto Condensed', sans-serif;
+        float: left;
+        color: white;
+        padding: 2px;
+        margin: 3px;
+        transition: color 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #navbar li a:hover {
+        color: rgba(3, 3, 3, 0.5);
+    }
+
+    .heading {
+        display: none;
+    }
+
+    #fab {
+        margin-left: 0;
+        height: inherit;
+        width: 40px;
+        padding: 10px 10px 10px 10px;
+        cursor: pointer;
+        transition: top 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0)
+    }
+
+    #fab:hover {
+        background-color: rgba(0, 120, 200, 0.7);
+    }
+
+    #fab #hamburger-top {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab #hamburger-middle {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab #hamburger-bottom {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab.active {
+        top: 100px;
+    }
+
+    #fab.active:hover {
+        background-color: transparent;
+    }
+
+    #fab.active #hamburger-top {
+        transform: rotate(45deg) translate(0, 14px);
+        background-color: white;
+    }
+
+    #fab.active #hamburger-middle {
+        opacity: 0;
+    }
+
+    #fab.active #hamburger-bottom {
+        transform: rotate(-45deg) translate(0, -14px);
+        background-color: white;
+    }
+
+    #fab-sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 40px;
+        padding: 10px 10px 10px 10px;
+        cursor: pointer;
+        transition: top 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0)
+    }
+
+    #fab-sidebar:hover {
+        background-color: rgba(0, 120, 200, 0.7);
+    }
+
+    #fab-sidebar #hamburger-top-sidebar {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab-sidebar #hamburger-middle-sidebar {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab-sidebar #hamburger-bottom-sidebar {
+        width: 35px;
+        height: 2px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        background-color: white;
+        transition: all 500ms cubic-bezier(0.25, 0.5, 0.75, 1.0);
+    }
+
+    #fab-sidebar.active:hover {
+        background-color: transparent;
+    }
+
+    #fab-sidebar.active #hamburger-top-sidebar {
+        transform: rotate(45deg) translate(0, 14px);
+        background-color: black;
+    }
+
+    #fab-sidebar.active #hamburger-middle-sidebar {
+        opacity: 0;
+    }
+
+    #fab-sidebar.active #hamburger-bottom-sidebar {
+        transform: rotate(-45deg) translate(0, -14px);
+        background-color: black;
+    }
+}
